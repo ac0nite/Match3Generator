@@ -5,6 +5,8 @@ VisualStudioVersion = 17.7.34202.233
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Match3Generator", "Match3Generator\Match3Generator.csproj", "{8E0C3D5C-6FB5-480A-9E9C-536790E083E3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Match3Generator.Tests", "Match3Generator.Tests\Match3Generator.Tests.csproj", "{42EA25AE-6F42-4BCE-97F6-44606FED0A7A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{8E0C3D5C-6FB5-480A-9E9C-536790E083E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8E0C3D5C-6FB5-480A-9E9C-536790E083E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8E0C3D5C-6FB5-480A-9E9C-536790E083E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42EA25AE-6F42-4BCE-97F6-44606FED0A7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42EA25AE-6F42-4BCE-97F6-44606FED0A7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42EA25AE-6F42-4BCE-97F6-44606FED0A7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42EA25AE-6F42-4BCE-97F6-44606FED0A7A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,10 +1,10 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Text;
 using Match3Generator;
 using Newtonsoft.Json;
 
-public class SpeedGenerate<T> where T : struct, IEquatable<T>
+public class SpeedGenerate
 {
     private static int _fileIndex = 0;
 
@@ -12,12 +12,12 @@ public class SpeedGenerate<T> where T : struct, IEquatable<T>
     private static bool _threadsCompleted = false;
     
     private static object workerLockObject = new object();
-    private static GeneratorConfig<T> _config;
+    private static GeneratorConfig _config;
     private static StringBuilder _log;
     private static ConcurrentQueue<int> _threadSwapsQueue;
     private static ApplicationConfig _applicationConfig;
 
-    private static DataSolutions<T> _dataSolutions;
+    private static DataSolutions _dataSolutions;
 
     private static string GetName(string configPath)
     {
@@ -29,13 +29,13 @@ public class SpeedGenerate<T> where T : struct, IEquatable<T>
         if (!File.Exists(configPath))
             throw new Exception($"File {configPath} not found!");
 
-        _config = JsonConvert.DeserializeObject<GeneratorConfig<T>>(File.ReadAllText(configPath));
+        _config = JsonConvert.DeserializeObject<GeneratorConfig>(File.ReadAllText(configPath));
         _config.Validate();
 
-        var applicationConfigFile = $"{Path.Combine(AppDomain.CurrentDomain.FriendlyName)}.json";
+        var applicationConfigFile = ApplicationConfig.DefaultPath;
         if (!File.Exists(applicationConfigFile))
         {
-            File.WriteAllText(applicationConfigFile, JsonConvert.SerializeObject(new ApplicationConfig()));
+            ApplicationConfig.CreateEmptyConfig(applicationConfigFile);
             throw new Exception($"Application config {applicationConfigFile} not found, but create empty config!");
         }
         else
@@ -79,7 +79,7 @@ public class SpeedGenerate<T> where T : struct, IEquatable<T>
         
         ulong counter = 0;
 
-        _dataSolutions = new DataSolutions<T>()
+        _dataSolutions = new DataSolutions()
         {
             Row = _config.Row,
             Column = _config.Column,
@@ -320,29 +320,7 @@ public class SpeedGenerate<T> where T : struct, IEquatable<T>
         return result;
     }
 
-    public static void CreateEmptyConfig()
-    {
-        var emptyConfig = new GeneratorConfig<byte>()
-        {
-            Column = 5,
-            Row = 5,
-            Dictionary = new List<byte>() {0, 1, 2},
-            Solutions = new Dictionary<int, int>()
-            {
-                {1, 0},
-                {2, 0},
-                {3, 0}
-            },
-            EmptinessFromAbove = 0,
-            MinCapacity = 25
-        };
-
-        using (var stream = File.AppendText($"config_empty.json"))
-        {
-            stream.Write(JsonConvert.SerializeObject(emptyConfig));
-        }
-    }
-    static void Show(IEnumerable<IEnumerable<T>> enumerable, string header = null)
+    static void Show<TElem>(IEnumerable<IEnumerable<TElem>> enumerable, string header = null)
     {
         if(header != null) 
             Console.WriteLine(header);
@@ -416,13 +394,13 @@ public class SpeedGenerate<T> where T : struct, IEquatable<T>
         public int MinCapacity;
 
         public GenerateThreadData(
-            T[][]? combinations,
-            T[] dictionary, 
+            byte[][]? combinations,
+            byte[] dictionary, 
             ConcurrentQueue<List<int[]>> data,
             int minCapacity)
         {
-            Combinations = combinations.Clone() as byte[][];
-            Dictionary = dictionary.Clone() as byte[];
+            Combinations = combinations?.Clone() as byte[][] ?? Array.Empty<byte[]>();
+            Dictionary = dictionary.Clone() as byte[] ?? Array.Empty<byte>();
             Data = data;
             MinCapacity = minCapacity;
         }
